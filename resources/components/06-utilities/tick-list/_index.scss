@@ -1,0 +1,31 @@
+.u-tick-list {
+    li {
+        position: relative;
+        display: inline-flex;
+        align-items: flex-start;
+        padding-top: space(0.75);
+        padding-bottom: space(0.75);
+
+        &:before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 24px;
+            background-image: url('../images/tick-secondary.svg');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            margin-right: space(1.5);
+            flex: 0 0 24px;
+        }
+
+        + li {
+            margin-top: 0;
+        }
+    }
+
+    &--primary {
+        li:before {
+            background-image: url('../images/tick-primary.svg');
+        }
+    }
+}

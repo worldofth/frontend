@@ -1,0 +1,34 @@
+@use '../01-design-tokens' as *;
+@use '../02-tools' as *;
+
+// @each $themeName, $themeMap in $themes {
+$themeMap: map-get($themes, default);
+
+@each $colorName, $colorVariants in $themeMap {
+    @each $variantName, $color in $colorVariants {
+        .h-background--#{$colorName}-#{$variantName} {
+            --h-background-color: #{get-color($colorName, $variantName)};
+
+            background-color: get-color($colorName, $variantName);
+        }
+    }
+}
+
+.h-background--half-white {
+    position: relative;
+
+    &:before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background-color: var(--neutral-100);
+    }
+
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+}

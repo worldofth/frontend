@@ -1,0 +1,19 @@
+@use '../../02-tools' as *;
+
+.c-signpost-button-listing {
+    @include paddingRules(
+        (
+            top: 9,
+            bot: 9
+        ),
+        (
+            top: 18,
+            bot: 18
+        )
+    );
+
+    &__container {
+        --space: #{space(6)};
+        --column: #{space(4)};
+    }
+}

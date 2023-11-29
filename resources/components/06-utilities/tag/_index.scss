@@ -1,0 +1,35 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+.u-tag {
+    --color: var(--primary-100);
+    --font-color: var(--primary-50);
+    --transition-duration: #{$userInactive};
+
+    display: inline-block;
+    padding: space(1) space(1.5);
+    min-width: 140px;
+    border-radius: var(--border-radius);
+    background-color: var(--color);
+    color: var(--font-color);
+    text-decoration: none;
+    line-height: 1;
+    text-align: center;
+    transition: background-color var(--transition-duration) $easeOut,
+        color var(--transition-duration) $easeOut;
+
+    &:hover {
+        --transition-duration: #{$userActive};
+        --color: var(--primary-50);
+        --font-color: var(--neutral-100);
+    }
+
+    &[data-color='secondary'] {
+        --color: var(--secondary-100);
+        --font-color: var(--primary-50);
+
+        &:hover {
+            --color: var(--secondary-50);
+        }
+    }
+}

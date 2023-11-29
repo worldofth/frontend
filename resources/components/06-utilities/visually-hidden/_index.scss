@@ -1,0 +1,9 @@
+@use '../../02-tools' as *;
+
+.u-visually-hidden {
+    @include visually-hidden();
+
+    + * {
+        margin-top: 0;
+    }
+}

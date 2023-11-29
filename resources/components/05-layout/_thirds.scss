@@ -1,0 +1,71 @@
+@use 'sass:math';
+@use '../00-settings' as *;
+@use '../02-tools' as *;
+
+.l-thirds {
+    display: grid;
+    gap: var(--space, $gutter) var(--column, $gutter);
+
+    @include min(sm) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.l-two-thirds {
+    display: grid;
+    gap: var(--space, $gutter) var(--column, $gutter);
+
+    @include min(sm) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+
+.l-third-two-thirds {
+    display: grid;
+    gap: var(--space, $gutter) var(--column, $gutter);
+
+    @include min(sm) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+}
+
+.l-wrapper > .l-third-two-thirds-right-bleed,
+.l-wrapper > .l-two-thirds-left-bleed {
+    grid-column: cover-page;
+}
+
+.l-third-two-thirds-right-bleed {
+    > * {
+        grid-column: content;
+
+        @include min(sm) {
+            &:nth-child(2n + 1) {
+                margin-right: math.div($gutter, 2);
+                grid-column: third;
+            }
+
+            &:nth-child(2n) {
+                margin-left: math.div($gutter, 2);
+                grid-column: third2-start / full-bleed-end;
+            }
+        }
+    }
+}
+
+.l-two-thirds-left-bleed {
+    > * {
+        grid-column: content;
+
+        @include min(sm) {
+            &:nth-child(2n + 1) {
+                margin-right: math.div($gutter, 2);
+                grid-column: full-bleed-start / third2-end;
+            }
+
+            &:nth-child(2n) {
+                margin-left: math.div($gutter, 2);
+                grid-column: third3;
+            }
+        }
+    }
+}

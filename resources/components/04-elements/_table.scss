@@ -1,0 +1,42 @@
+@use '../02-tools' as *;
+
+.u-table-wrap {
+    @include max(sm) {
+        overflow: auto;
+        width: 100%;
+        // max-height: calc(var(--1vh, 1vh) * 98);
+    }
+}
+
+*:not([class*='cke']):not([class*='ccm']) table {
+    border-collapse: collapse;
+    max-width: 100%;
+    background-color: get-color('neutral', 100);
+
+    thead {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    tr > *:first-child {
+        position: sticky;
+        left: 0;
+    }
+
+    th {
+        text-align: left;
+        background-color: get-color('neutral', 75);
+    }
+
+    td {
+        background-color: get-color('neutral', 100);
+    }
+
+    th,
+    td {
+        min-width: 132px;
+        padding: space(1.5) space(1);
+        border: 1px solid get-color('neutral', 50);
+    }
+}

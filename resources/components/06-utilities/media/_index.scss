@@ -1,0 +1,57 @@
+.u-media {
+    --image-width: 16;
+    --image-height: 9;
+
+    position: relative;
+
+    &[data-size='4/3'] {
+        --image-width: 4;
+        --image-height: 3;
+    }
+
+    &[data-size='1/1'] {
+        --image-width: 1;
+        --image-height: 1;
+    }
+
+    &[data-size='social'] {
+        --image-width: 1200;
+        --image-height: 628;
+    }
+
+    &__wrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--border-radius);
+
+        &:before {
+            content: '';
+            display: block;
+            padding-bottom: calc(var(--image-height) / var(--image-width) * 100%);
+        }
+    }
+
+    &--square &__wrap {
+        border-radius: 0;
+    }
+
+    &__wrap > img,
+    &__wrap > picture,
+    &__wrap > picture img,
+    .u-video__image,
+    &__wrap > iframe,
+    &__wrap > svg,
+    &__wrap > video,
+    &__wrap > div {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &[data-type='contain'] img {
+        object-fit: contain;
+    }
+}

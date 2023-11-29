@@ -1,0 +1,185 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+@keyframes rotateIcon {
+    from {
+        transform: translateY(-50%) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-50%) rotate(359deg);
+    }
+}
+
+.u-btn {
+    --color: var(--primary-50);
+    --transition-duration: #{$userInactive};
+    --font-color: var(--neutral-100);
+
+    @media (prefers-reduced-motion: reduce) {
+        --transition-duration: 1ms;
+    }
+
+    body.editmode & {
+        --transition-duration: 1ms;
+    }
+
+    display: inline-block;
+    position: relative;
+    line-height: 1;
+    font-weight: 700;
+    text-align: center;
+    font-size: var(--font-size);
+    text-decoration: none;
+    color: var(--font-color);
+    background-color: var(--color);
+    border-radius: var(--border-radius);
+    border: 2px solid var(--color);
+    padding: space(1.75) space(3.25);
+    transition: background-color var(--transition-duration) $easeOut,
+        color var(--transition-duration) $easeOut, border-color var(--transition-duration) $easeOut;
+
+    &:before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        bottom: -2px;
+        left: -2px;
+        right: -2px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        transition: opacity var(--transition-duration) $easeOut;
+    }
+
+    &--no-shadow:before {
+        display: none;
+    }
+
+    &--small {
+        padding: space(0.75) space(3.25);
+    }
+
+    &--icon {
+        padding-left: space(2);
+        padding-right: space(9);
+
+        svg {
+            position: absolute;
+            top: 50%;
+            right: space(1.5);
+            width: 24px;
+            height: 24px;
+            transform: translateY(-50%);
+        }
+    }
+
+    > * {
+        pointer-events: none;
+    }
+
+    &.focus-visible {
+        outline: 2px solid var(--color);
+        outline-offset: 2px;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color);
+        outline-offset: 2px;
+    }
+
+    p > & + & {
+        margin-left: space(1.5);
+    }
+
+    &:hover {
+        --transition-duration: #{$userActive};
+        --font-color: var(--color);
+
+        background-color: transparent;
+    }
+
+    &:hover:before {
+        opacity: 0;
+    }
+
+    &--reverse {
+        --font-color: var(--color);
+
+        background-color: transparent;
+
+        &:before {
+            opacity: 0;
+        }
+
+        &:hover {
+            --font-color: var(--neutral-100);
+
+            background-color: var(--color);
+
+            &:before {
+                opacity: 1;
+            }
+        }
+    }
+
+    &[data-color='secondary'] {
+        --color: var(--secondary-50);
+        --font-color: var(--neutral-0);
+
+        &:hover {
+            --font-color: var(--neutral-0);
+        }
+    }
+
+    [class*='h-background--primary-'] &[data-color='secondary']:hover {
+        --font-color: var(--secondary-50);
+    }
+
+    &[data-color='black'] {
+        --color: var(--neutral-0);
+    }
+
+    &[data-color='white'] {
+        --color: var(--neutral-100);
+
+        background-color: transparent;
+
+        &:before {
+            opacity: 0;
+        }
+
+        &:hover {
+            --font-color: var(--neutral-0);
+
+            background-color: var(--color);
+
+            &:before {
+                opacity: 1;
+            }
+        }
+    }
+
+    [data-icon='loading'],
+    [data-icon='active'] {
+        opacity: 0;
+        transition: opacity $userActive $easeOut;
+    }
+
+    &[data-state='loading'] [data-icon='loading'] {
+        opacity: 1;
+        animation: rotateIcon 1s infinite linear;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none !important;
+        }
+    }
+
+    &[data-state='active'] [data-icon='in-active'],
+    &[data-state='loading'] [data-icon='in-active'] {
+        opacity: 0;
+    }
+
+    &[data-state='active'] [data-icon='active'] {
+        opacity: 1;
+    }
+}

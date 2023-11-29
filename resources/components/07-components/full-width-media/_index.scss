@@ -1,0 +1,40 @@
+@use '../../02-tools' as *;
+
+.c-full-width-media {
+    @include paddingRules(
+        (
+            top: 9,
+            bot: 9
+        ),
+        (
+            top: 18,
+            bot: 18
+        ),
+        0
+    );
+
+    &:not([class*='h-background']):not(.c-full-width-media--cover)
+        + *:not([class*='h-background']) {
+        --top: 0;
+    }
+
+    &--cover {
+        --top: 0;
+        --bot: 0;
+
+        .u-media {
+            --image-width: 375;
+            --image-height: 580;
+            --border-radius: 0;
+
+            @include min(sm) {
+                --image-width: 1440;
+                --image-height: 580;
+            }
+        }
+
+        .u-media__wrap {
+            height: 580px;
+        }
+    }
+}

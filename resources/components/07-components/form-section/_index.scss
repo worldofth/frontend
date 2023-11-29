@@ -1,0 +1,14 @@
+@use '../../02-tools' as *;
+
+.c-form-section {
+    @include paddingRules(
+        (
+            top: 7.5,
+            bot: 7.5
+        ),
+        (
+            top: 15,
+            bot: 15
+        )
+    );
+}

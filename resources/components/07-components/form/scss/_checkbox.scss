@@ -1,0 +1,100 @@
+@use '../../../01-design-tokens/' as *;
+@use '../../../02-tools' as *;
+
+.c-checkbox {
+    --transition-duration: #{$userInactive};
+
+    display: flex;
+    align-items: center;
+
+    input {
+        @include visually-hidden();
+    }
+
+    input:hover + label,
+    input:focus + label,
+    input:focus-visible + label {
+        --transition-duration: #{$userActive};
+    }
+
+    input:hover + label {
+        cursor: pointer;
+    }
+
+    input.focus-visible + label {
+        --transition-duration: #{$userActive};
+    }
+
+    label {
+        user-select: none;
+        position: relative;
+        padding-left: 24px + 8px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+        min-height: 24px;
+        font-size: var(--small-font-size);
+
+        > * {
+            pointer-events: none;
+        }
+
+        a {
+            pointer-events: auto;
+        }
+
+        &:before,
+        svg {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+        }
+
+        svg {
+            left: 0;
+            width: 24px;
+            height: 24px;
+            color: get-color('primary', 50);
+            opacity: 0;
+        }
+
+        &:before {
+            content: '';
+            border: 2px solid get-color('neutral', 25);
+            border-radius: var(--border-radius);
+            background-color: transparent;
+            transition: border-color var(--transition-duration) $easeOut,
+                background-color var(--transition-duration) $easeOut;
+        }
+    }
+
+    .c-form & label + p {
+        margin-top: 0;
+    }
+
+    p a {
+        color: get-color('fontColor');
+    }
+
+    input:checked + label {
+        &:before {
+            border-color: var(--primary-50);
+        }
+
+        &:hover:before {
+            background-color: var(--primary-100);
+        }
+
+        svg {
+            opacity: 1;
+        }
+    }
+
+    input:focus + label:before,
+    input:hover + label:before {
+        border-color: get-color('primary', 50);
+    }
+}

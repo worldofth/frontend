@@ -1,0 +1,102 @@
+@use '../../02-tools' as *;
+
+.c-media-row {
+    @include paddingRules(
+        (
+            top: 7.8,
+            bot: 9
+        ),
+        (
+            top: 15,
+            bot: 18
+        )
+    );
+
+    text-align: center;
+
+    @include min(sm) {
+        text-align: left;
+    }
+
+    &__item {
+        position: relative;
+        padding-bottom: space(3);
+
+        @include min(sm) {
+            padding-bottom: space(6);
+        }
+
+        &:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-50);
+            transform: translateX(-50%);
+
+            @include min(sm) {
+                left: 0;
+                transform: none;
+            }
+        }
+    }
+
+    &__stat {
+        font-size: 6rem;
+        font-weight: 400;
+
+        + h4 {
+            color: get-color('fontColor');
+        }
+    }
+
+    h4 {
+        &:not(:first-child) {
+            margin-top: space(1.5);
+
+            @include min(sm) {
+                margin-top: space(3);
+            }
+        }
+    }
+
+    &__container {
+        --space: #{space(6)};
+
+        @include min(sm) {
+            --column: #{space(9.75)};
+            --space: #{space(7.5)};
+        }
+    }
+
+    &[data-mobile-scroll='true'] &__container {
+        @include max(sm) {
+            overflow-x: scroll;
+            display: flex;
+
+            > * {
+                flex: 0 0 92%;
+            }
+        }
+    }
+
+    &__icon {
+        background-color: var(--secondary-50);
+        border-radius: 50%;
+        margin-left: auto;
+        margin-right: auto;
+
+        @include min(sm) {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        &,
+        svg {
+            width: 60px;
+            height: 60px;
+        }
+    }
+}

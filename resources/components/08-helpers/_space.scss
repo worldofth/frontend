@@ -1,0 +1,16 @@
+@use '../01-design-tokens' as *;
+@use '../02-tools' as *;
+
+$breakpointNames: map-keys($commonBreakpoints);
+
+[style*='--space-multi:'] {
+    --space: calc(var(--base-space) * var(--space-multi));
+}
+
+@each $breakpointName in $breakpointNames {
+    @include min($breakpointName) {
+        [style*='--space-times-#{$breakpointName}:'] {
+            --space: calc(var(--base-space) * var(--space-times-#{$breakpointName}));
+        }
+    }
+}

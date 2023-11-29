@@ -1,0 +1,80 @@
+@use '../../02-tools' as *;
+
+.c-testimonial {
+    margin: 0 auto;
+    max-width: 600px;
+    text-align: center;
+
+    &__avatar {
+        display: flex;
+        justify-content: center;
+
+        > * {
+            width: 116px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        + * {
+            margin-top: space(6);
+
+            @include min(sm) {
+                margin-top: space(7.5);
+            }
+        }
+    }
+
+    &__title {
+        + * {
+            margin-top: space(4);
+
+            @include min(sm) {
+                margin-top: space(8);
+            }
+        }
+    }
+
+    &__icon {
+        svg {
+            width: 37px;
+            height: 32px;
+        }
+
+        + * {
+            margin-top: space(4);
+        }
+    }
+
+    &__message {
+        font-size: 2.2rem;
+        font-weight: 500;
+        line-height: 1.25;
+
+        @include min(sm) {
+            font-size: 2.4rem;
+        }
+
+        + * {
+            margin-top: space(3);
+
+            @include min(sm) {
+                margin-top: space(5);
+            }
+        }
+    }
+
+    &__cite {
+        display: block;
+        font-style: normal;
+    }
+
+    &__name {
+        font-size: var(--h4);
+        font-weight: 700;
+
+        + * {
+            margin-top: 0;
+        }
+    }
+}

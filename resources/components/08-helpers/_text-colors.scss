@@ -1,0 +1,12 @@
+@use '../01-design-tokens' as *;
+@use '../02-tools' as *;
+
+$themeMap: map-get($themes, default);
+
+@each $colorName, $colorVariants in $themeMap {
+    @each $variantName, $color in $colorVariants {
+        .h-text--#{$colorName}-#{$variantName} {
+            color: get-color($colorName, $variantName) !important;
+        }
+    }
+}

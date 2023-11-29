@@ -1,0 +1,81 @@
+@use '../../02-tools' as *;
+
+.c-card-list {
+    @include paddingRules(
+        (
+            top: 7.5,
+            bot: 9
+        ),
+        (
+            top: 15,
+            bot: 18
+        )
+    );
+
+    &__content {
+        @include min(sm) {
+            text-align: center;
+        }
+
+        &--btn {
+            display: flex;
+            align-items: center;
+            margin-top: space(3);
+
+            @include min(sm) {
+                text-align: left;
+            }
+
+            > *:first-child {
+                margin-right: space(3);
+            }
+
+            .u-btn-link {
+                display: none;
+
+                @include min(sm) {
+                    display: block;
+                    margin-left: auto;
+                }
+            }
+        }
+    }
+
+    &__list {
+        margin-top: space(3);
+    }
+
+    &__list + &__content,
+    .c-slider + &__content {
+        .u-btn-link {
+            display: block;
+        }
+
+        @include min(sm) {
+            display: none;
+        }
+    }
+
+    &[data-mobile-scroll='true'] &__list {
+        @include max(sm) {
+            overflow-x: scroll;
+            display: flex;
+
+            > * {
+                flex: 0 0 92%;
+            }
+        }
+    }
+
+    &__show-more {
+        background-color: var(--primary-100);
+        padding: space(2);
+        border-radius: var(--border-radius);
+        text-align: center;
+        margin-top: space(3);
+
+        @include min(sm) {
+            margin-top: space(4.5);
+        }
+    }
+}

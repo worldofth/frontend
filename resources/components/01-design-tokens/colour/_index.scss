@@ -1,0 +1,82 @@
+//====================
+//  Colours
+//====================
+
+//  Default Theme
+//====================
+//  Add as many colors and variants as you like, but there must be a color and a variant for it to work
+//  use the function get-color('color', 'variant') when adding colors in your css
+
+// @import './colours.json';
+// exports $default
+
+// primary alt: to be used on grey bgs and primary 50 backgrounds
+
+$default: (
+    primary: (
+        0: #4c00b8,
+        50: #6200ee,
+        100: #f7eeff
+    ),
+    secondary: (
+        0: #009faf,
+        50: #7ae1d8,
+        100: #def8f5
+    ),
+    neutral: (
+        0: #000,
+        25: #8c8c8c,
+        50: #dbdbdb,
+        75: #f7f7f7,
+        100: #fff
+    ),
+    status: (
+        error: #d32f2f
+    ),
+    grad: (
+        secondary:
+            linear-gradient(to top, rgba(122, 225, 216, 1), ease-in-out, rgba(122, 225, 216, 0))
+    )
+);
+
+//  Demo Theme
+//====================
+//  creates a theme class for use on body tag
+//  must overwrite the default theme names
+
+// $demo: (
+//     primary: (
+//         0: #436149,
+//         25: #65926e,
+//         50: #87c594,
+//         75: #a5d2ae,
+//         100: #c3e1c9
+//     ),
+//     uniques: (
+//         focus: #0082b3
+//     )
+// );
+
+//  Theme list
+//====================
+//  A map of themes, the name will be used to create the theme class
+//  default will not create a class
+
+$themes: (
+    default: $default,
+    // demo: $demo
+);
+
+//  Named colours
+//====================
+
+$namedColors: (
+    backgroundColor: (
+        'neutral',
+        '100'
+    ),
+    fontColor: (
+        'neutral',
+        '0'
+    )
+);

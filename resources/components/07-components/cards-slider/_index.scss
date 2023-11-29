@@ -1,0 +1,51 @@
+@use '../../02-tools' as *;
+
+.c-card-slider {
+    @include paddingRules(
+        (
+            top: 7.5,
+            bot: 9
+        ),
+        (
+            top: 16,
+            bot: 18
+        )
+    );
+
+    .c-card-article {
+        margin: 20px;
+    }
+
+    .c-card-media {
+        margin: 15px;
+
+        @include min(sm) {
+            margin: 24px;
+        }
+    }
+
+    * + .c-slider {
+        margin-top: space(1.5);
+    }
+
+    .c-slider__controls {
+        display: flex;
+        margin-top: space(1);
+
+        @include min(sm) {
+            margin-top: space(4.5);
+        }
+    }
+
+    .c-slider + .c-card-list__content--btn {
+        margin-top: 0;
+    }
+
+    &[data-mobile-scroll='true'] .c-slider__track {
+        @include max(sm) {
+            > * {
+                flex: 0 0 46%;
+            }
+        }
+    }
+}

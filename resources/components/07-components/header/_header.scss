@@ -1,0 +1,44 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+.c-header {
+    position: relative;
+    z-index: $navLayer;
+
+    --header-height: 80px;
+
+    @include min(sm) {
+        --header-height: 128px;
+    }
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: space(4);
+        padding-bottom: space(4.5);
+    }
+
+    &__top-container {
+        position: relative;
+        z-index: 2;
+        background-color: var(--neutral-100);
+        box-shadow: var(--box-shadow);
+    }
+
+    &__logo {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        color: get-color('fontColor');
+
+        &:hover {
+            color: var(--primary-50);
+        }
+
+        svg {
+            height: 36px;
+            width: 104px;
+        }
+    }
+}

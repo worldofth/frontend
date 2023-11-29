@@ -1,0 +1,59 @@
+@use '../../00-settings' as *;
+@use '../../02-tools' as *;
+
+.c-content-image-5050 {
+    @include paddingRules(
+        (
+            top: 7.5,
+            bot: 9
+        ),
+        (
+            top: 18,
+            bot: 18
+        )
+    );
+
+    &__container {
+        align-items: center;
+    }
+
+    &__content {
+        order: 1;
+
+        @include min(sm) {
+            order: 0;
+
+            &:first-child {
+                margin-right: 95px;
+            }
+
+            &:last-child {
+                margin-left: 95px;
+            }
+        }
+    }
+
+    .u-media {
+        position: relative;
+
+        &:before {
+            content: '';
+            position: absolute;
+            left: -$gutter;
+            right: -$gutter;
+            top: space(-7.5);
+            bottom: 50%;
+            background-color: var(--primary-100);
+
+            @include min(sm) {
+                left: 50%;
+                right: auto;
+                width: 80%;
+                top: space(-6);
+                bottom: space(-6);
+                transform: translateX(-50%);
+                border-radius: var(--border-radius);
+            }
+        }
+    }
+}

@@ -1,0 +1,193 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+.c-footer {
+    position: relative;
+
+    a {
+        &:focus-visible {
+            outline: 2px solid get-color('secondary', 50);
+        }
+
+        &.focus-visible {
+            outline: 2px solid get-color('secondary', 50);
+        }
+    }
+
+    &__top {
+        padding: space(7.5) 0;
+    }
+
+    &__logo {
+        color: #fff;
+
+        &:hover,
+        &.focus-visible {
+            color: var(--secondary-50);
+        }
+
+        &:focus-visible {
+            color: var(--secondary-50);
+        }
+
+        svg {
+            height: 36px;
+            width: 104px;
+        }
+
+        + * {
+            margin-top: space(3);
+
+            @include min(sm) {
+                margin-top: space(6.5);
+            }
+        }
+    }
+
+    &__details,
+    &__links {
+        @include min(sm) {
+            padding-right: 95px;
+        }
+    }
+
+    &__details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: var(--small-font-size);
+
+        .c-social {
+            --hover-color: var(--secondary-50);
+
+            margin-top: space(3);
+
+            @include min(sm) {
+                margin-top: auto;
+            }
+        }
+    }
+
+    &__title + * {
+        margin-top: space(4);
+    }
+
+    &__links {
+        margin-top: space(3);
+
+        @include min(sm) {
+            margin-top: 0;
+        }
+
+        a {
+            --transition-duration: #{userInactive};
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: currentColor;
+            padding: space(1.5) space(2);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            background-color: var(--primary-50);
+            transition: background-color var(--transition-duration) $easeOut;
+
+            &:after {
+                display: none;
+            }
+
+            svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            &:hover,
+            &.focus-visible {
+                --transition-duration: #{$userInactive};
+
+                background-color: var(--primary-0);
+            }
+
+            &:focus-visible {
+                --transition-duration: #{$userInactive};
+
+                background-color: var(--primary-0);
+            }
+        }
+    }
+
+    &__links &__title {
+        @include min(sm) {
+            padding-left: space(2);
+        }
+    }
+
+    &__bar-links {
+        padding: space(4.5) 0 space(9.5);
+        border-top: 1px solid var(--neutral-100);
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: var(--small-font-size);
+
+        @include min(sm) {
+            flex-direction: row;
+            padding: space(3.5) 0 space(4);
+        }
+
+        > * {
+            @include min(sm) {
+                margin-top: space(0.5);
+                margin-bottom: space(0.5);
+            }
+        }
+
+        > * + * {
+            margin-top: space(3);
+
+            @include min(sm) {
+                margin-left: space(4);
+                margin-top: space(0.5);
+            }
+        }
+
+        a {
+            color: currentColor;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+
+            &:after {
+                display: none;
+            }
+        }
+    }
+
+    &__escape {
+        margin-top: space(7.5);
+
+        @include min(sm) {
+            margin-left: auto;
+            margin-top: 0;
+        }
+
+        a:after {
+            display: block;
+        }
+
+        a {
+            text-decoration: underline;
+
+            @include min(sm) {
+                text-decoration: none;
+            }
+
+            &:hover {
+                color: currentColor;
+            }
+        }
+    }
+}

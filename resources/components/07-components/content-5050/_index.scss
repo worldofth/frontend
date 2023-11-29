@@ -1,0 +1,19 @@
+@use '../../02-tools' as *;
+
+.c-content-5050 {
+    @include paddingRules(
+        (
+            top: 7.5,
+            bot: 9
+        ),
+        (
+            top: 15,
+            bot: 18
+        )
+    );
+
+    &__container {
+        --space: #{space(8)};
+        --column: #{space(6)};
+    }
+}

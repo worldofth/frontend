@@ -1,0 +1,93 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+.c-card {
+    border-radius: var(--border-radius);
+
+    &__image {
+        --transition-duration: #{$userInactive};
+
+        display: block;
+
+        img {
+            transition: transform var(--transition-duration) $easeOut;
+        }
+    }
+
+    .u-media__wrap {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    &[data-hover-active] &__image {
+        --transition-duration: #{$userActive};
+
+        img {
+            transform: scale(1.1);
+        }
+    }
+
+    &__body {
+        --transition-duration: #{$userInactive};
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: space(2);
+        border-bottom-left-radius: var(--border-radius);
+        border-bottom-right-radius: var(--border-radius);
+        transition: background-color var(--transition-duration) $easeOut,
+            color var(--transition-duration) $easeOut;
+
+        a {
+            transition: none;
+        }
+
+        h2,
+        h3,
+        h4 {
+            a {
+                &:after {
+                    display: none;
+                    text-decoration: none;
+                }
+            }
+        }
+
+        > *:nth-last-child(2) {
+            margin-bottom: space(6);
+        }
+
+        .u-btn {
+            margin-top: auto;
+        }
+    }
+
+    &[data-hover-active] &__body {
+        --transition-duration: #{$userActive};
+
+        background-color: var(--primary-50);
+        color: var(--neutral-100);
+
+        h2,
+        h3,
+        h4 {
+            &,
+            a {
+                color: currentColor;
+            }
+        }
+
+        .u-btn {
+            --color: var(--neutral-100);
+
+            background-color: transparent;
+
+            &:hover {
+                --font-color: var(--neutral-0);
+
+                background-color: var(--color);
+            }
+        }
+    }
+}

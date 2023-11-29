@@ -1,0 +1,8 @@
+@use '../../02-tools' as *;
+
+$ck-inactiveSpeed: 250ms;
+$ck-activeSpeed: 400ms;
+$ck-easing: cubic-bezier(0.3, 0.15, 0.18, 1);
+$border-top: #{get-color('neutral', 50)};
+$ck-off: #{get-color('neutral', 50)};
+$ck-on: #{get-color('primary', 50)};

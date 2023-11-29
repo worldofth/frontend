@@ -1,0 +1,43 @@
+//====================
+//  White space
+//====================
+
+@use '../01-design-tokens' as dt;
+@use './media-queries' as mq;
+
+@mixin space {
+    --base-space: #{dt.$baseSpace};
+}
+
+@function space($times) {
+    @return calc(var(--base-space) * #{$times});
+}
+
+@mixin paddingRules(
+    $mobile: (
+        top: 7.5,
+        bot: 9
+    ),
+    $desktop: (
+        top: 16,
+        bot: 18
+    ),
+    $hasSiblingRule: 1
+) {
+    --top: #{map-get($mobile, top)};
+    --bot: #{map-get($mobile, bot)};
+
+    @include mq.min(sm) {
+        --top: #{map-get($desktop, top)};
+        --bot: #{map-get($desktop, bot)};
+    }
+
+    padding-top: space(var(--top));
+    padding-bottom: space(var(--bot));
+
+    @if ($hasSiblingRule == 1) {
+        &:not([class*='h-background']) + *:not([class*='h-background']) {
+            --top: 0;
+        }
+    }
+}

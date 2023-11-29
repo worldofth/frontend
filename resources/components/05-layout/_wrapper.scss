@@ -1,0 +1,42 @@
+@use 'sass:math';
+@use '../00-settings' as *;
+
+.l-wrapper {
+    > * {
+        grid-column: content;
+    }
+
+    [data-width='full-bleed'] {
+        grid-column: full-bleed;
+    }
+
+    [data-width='full-page'] {
+        grid-column: full-page;
+    }
+
+    [data-width='cover'] {
+        grid-column: cover-page;
+    }
+
+    [data-width='6column'] {
+        max-width: math.div($contentWidth, 2);
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    [data-width='8column'] {
+        max-width: math.div($contentWidth, 12) * 8;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    [data-width='10column'] {
+        max-width: math.div($contentWidth, 12) * 10;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    [data-align='left'] {
+        margin: 0;
+    }
+}

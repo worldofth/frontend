@@ -1,0 +1,50 @@
+@use '../../02-tools' as *;
+
+.c-card-article {
+    .c-card__body {
+        position: relative;
+        padding-top: space(5.5);
+    }
+
+    &__author {
+        position: absolute;
+        top: 0;
+        left: space(2);
+        transform: translateY(-50%);
+        width: 58px;
+        border-radius: 50%;
+        overflow: hidden;
+
+        + * {
+            margin-top: 0;
+        }
+    }
+
+    h3 a {
+        color: currentColor;
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+
+        > * + * {
+            margin-left: space(2);
+        }
+    }
+
+    &__meta-item {
+        display: flex;
+        align-items: center;
+
+        > * + * {
+            margin-left: space(1.5);
+        }
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+}

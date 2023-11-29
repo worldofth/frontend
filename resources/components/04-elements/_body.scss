@@ -1,0 +1,18 @@
+@use '../01-design-tokens' as dt;
+@use '../02-tools' as tl;
+
+body {
+    font-family: dt.$fontFamily;
+    font-size: tl.unit(dt.$fontSize, em);
+    font-weight: dt.$fontWeight;
+    line-height: dt.$lineHeight;
+    color: tl.get-color('fontColor');
+    background-color: tl.get-color('backgroundColor');
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+
+    &[data-lock] {
+        overflow: hidden;
+    }
+}

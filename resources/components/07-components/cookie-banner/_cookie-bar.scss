@@ -1,0 +1,58 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+$ck-inactiveSpeed: 250ms;
+$ck-activeSpeed: 400ms;
+$ck-easing: cubic-bezier(0.3, 0.15, 0.18, 1);
+$border-top: #{get-color('neutral', 50)};
+
+.c-cookie-bar {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    position: fixed;
+    z-index: 1000;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    padding: 25px 0 30px;
+    transform: translateY(100%);
+    transition: transform $ck-activeSpeed $ck-easing;
+    border-top: 1px solid $border-top;
+
+    @include min(sm) {
+        border-top: 0;
+    }
+
+    &.is-active {
+        transform: translateY(0);
+    }
+
+    &__btn {
+        width: 100%;
+
+        @include min(xxs) {
+            width: auto;
+        }
+    }
+
+    &__content {
+        h3 + * {
+            margin-top: space(1.5);
+        }
+    }
+
+    &__btn-list {
+        display: flex;
+        justify-items: flex-end;
+        flex-wrap: wrap;
+        align-items: center;
+        flex-direction: column-reverse;
+        margin-top: 36px;
+
+        @include min(sm) {
+            flex-direction: row;
+            margin-top: 0;
+            align-items: flex-start;
+        }
+    }
+}

@@ -1,0 +1,25 @@
+@use '../../02-tools' as *;
+
+.c-video {
+    @include paddingRules(
+        (
+            top: 7.5,
+            bot: 9
+        ),
+        (
+            top: 15,
+            bot: 18
+        ),
+        0
+    );
+
+    & + *:not([class*='h-background']) {
+        --top: 0;
+    }
+
+    &__title {
+        + * {
+            margin-top: space(4.5);
+        }
+    }
+}

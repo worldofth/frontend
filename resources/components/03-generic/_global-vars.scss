@@ -1,0 +1,12 @@
+@use '../00-settings' as st;
+@use '../02-tools' as tl;
+
+:root {
+    @include tl.colorVars;
+    @include tl.fontSizes;
+    @include tl.space;
+
+    --space: #{tl.space(3)};
+    --box-shadow: #{st.$boxShadow};
+    --border-radius: #{st.$borderRadius};
+}

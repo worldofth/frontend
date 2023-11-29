@@ -1,0 +1,17 @@
+@use '../../02-tools' as *;
+
+.u-limit-content {
+    @include min(md) {
+        max-width: 40ch;
+    }
+
+    &--large {
+        @include min(md) {
+            max-width: 75%;
+        }
+    }
+
+    &--centered {
+        margin: 0 auto;
+    }
+}

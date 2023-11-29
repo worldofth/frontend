@@ -1,0 +1,76 @@
+@use 'sass:math';
+@use '../00-settings' as *;
+@use '../02-tools' as *;
+
+.l-halves {
+    display: grid;
+    gap: var(--space, $gutter) var(--column, $gutter);
+
+    @include min(sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &[data-no-gutter] {
+        gap: 0;
+    }
+
+    &[data-mobile] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &[data-breakpoint='xs'] {
+        @include min(xs) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+.l-wrapper > .l-halves-left-bleed,
+.l-wrapper > .l-halves-right-bleed {
+    grid-column: cover-page;
+}
+
+.l-halves-left-bleed,
+.l-halves-right-bleed {
+    > * {
+        grid-column: content;
+
+        @include min(sm) {
+            &:nth-child(2n + 1) {
+                margin-right: calc(var(--column, $gutter) / 2);
+            }
+
+            &:nth-child(2n) {
+                margin-left: calc(var(--column, $gutter) / 2);
+            }
+        }
+    }
+}
+
+.l-halves-left-bleed > * {
+    &:nth-child(2n + 1) {
+        @include min(sm) {
+            grid-column: full-bleed / half;
+        }
+    }
+
+    &:nth-child(2n) {
+        @include min(sm) {
+            grid-column: half2 / content;
+        }
+    }
+}
+
+.l-halves-right-bleed > * {
+    &:nth-child(2n + 1) {
+        @include min(sm) {
+            grid-column: content / half;
+        }
+    }
+
+    &:nth-child(2n) {
+        @include min(sm) {
+            grid-column: half2 / full-bleed;
+        }
+    }
+}

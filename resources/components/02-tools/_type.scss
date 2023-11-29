@@ -1,0 +1,47 @@
+//====================
+// Typography tools
+//====================
+
+@use '../01-design-tokens' as dt;
+@use './media-queries' as mq;
+
+// creates header custom css vars
+@mixin _headerSizes($list) {
+    $keys: map-keys($list);
+
+    @each $header in $keys {
+        --#{$header}: #{map-get($list, $header)};
+    }
+}
+
+// setups font size custom css vars in global vars
+@mixin fontSizes {
+    --font-size: #{dt.$fontSize};
+    --lead-size: #{dt.$leadFontSize};
+    --small-font-size: #{dt.$smallFontSize};
+
+    $headerbreakPoints: map-keys(dt.$headerSizes);
+
+    @each $breakpoint in $headerbreakPoints {
+        $headers: map-get(dt.$headerSizes, $breakpoint);
+
+        @if $breakpoint == 'base' {
+            @include _headerSizes($headers);
+        } @else if $breakpoint == 'sm' {
+            @include mq.min(sm) {
+                @include _headerSizes($headers);
+            }
+        } @else if $breakpoint == 'md' {
+            @include mq.min(md) {
+                @include _headerSizes($headers);
+            }
+        }
+    }
+}
+
+// allows you to truncate a single line on text
+@mixin text-truncate() {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

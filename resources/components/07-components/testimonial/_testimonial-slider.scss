@@ -1,0 +1,23 @@
+@use '../../02-tools' as *;
+
+.c-testimonial-slider {
+    position: relative;
+    padding-bottom: space(7);
+
+    .c-slider__controls {
+        margin-top: space(4.5);
+
+        @include min(sm) {
+            margin-top: space(6);
+        }
+    }
+
+    &__top-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background-color: var(--neutral-100);
+    }
+}

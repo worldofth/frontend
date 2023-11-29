@@ -1,0 +1,117 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+.c-accordion {
+    position: relative;
+    text-align: left;
+    width: 100%;
+    background-color: var(--primary-100);
+    border: 2px solid var(--primary-100);
+    border-radius: var(--border-radius);
+
+    &:hover,
+    &[data-active] {
+        background-color: var(--primary-50);
+        border-color: var(--primary-50);
+        color: var(--neutral-100);
+    }
+
+    &__list {
+        > * + * {
+            margin-top: space(1.5);
+        }
+    }
+
+    &-list__intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        a {
+            margin-top: 0;
+        }
+    }
+
+    h2 + * {
+        margin-top: 0;
+    }
+
+    &__title {
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        background-color: transparent;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary-50);
+        padding: 0;
+
+        &-wrap {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        span {
+            display: block;
+            padding: space(2) space(2.5);
+        }
+    }
+
+    &:hover &__title,
+    &[data-active] &__title {
+        color: get-color('neutral', 100);
+    }
+
+    &__icon {
+        position: relative;
+        width: 40px;
+        height: 36px;
+        margin-left: 16px;
+        margin-right: 10px;
+        outline: none;
+        transition: color $userInactive $easeOut;
+        color: currentColor;
+
+        svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            transform: translate(-50%, -50%);
+        }
+
+        [data-icon='active'] {
+            opacity: 0;
+        }
+    }
+
+    &[data-active] &__icon [data-icon='in-active'] {
+        opacity: 0;
+    }
+
+    &[data-active] &__icon [data-icon='active'] {
+        opacity: 1;
+    }
+
+    &__container {
+        backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
+        height: 0;
+        will-change: height;
+        overflow: hidden;
+        transition: height $userInactive $easeOut;
+    }
+
+    &[data-active] &__container {
+        height: auto;
+        transition: height $userActive $easeOut;
+    }
+
+    &__content {
+        padding: space(2);
+    }
+}

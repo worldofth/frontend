@@ -1,0 +1,78 @@
+@use '../../02-tools' as *;
+
+.c-signpost-5050 {
+    @include paddingRules(
+        (
+            top: 9,
+            bot: 9
+        ),
+        (
+            top: 18,
+            bot: 18
+        )
+    );
+
+    &__container {
+        --column: 0;
+
+        border-radius: var(--border-radius);
+        overflow: hidden;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: space(4.5);
+
+        @include min(sm) {
+            padding: space(6);
+        }
+
+        > p:nth-last-child(2) {
+            margin-bottom: space(4);
+        }
+
+        > p:nth-last-child(2) + p {
+            margin-top: 0;
+        }
+
+        .u-btn:last-child {
+            margin-top: auto;
+        }
+
+        &:first-child {
+            order: 1;
+
+            @include min(sm) {
+                order: 0;
+            }
+        }
+    }
+
+    &__image {
+        .u-media,
+        .u-media__wrap {
+            height: 100%;
+        }
+
+        @include max(sm) {
+            .u-media__wrap {
+                border-bottom-right-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+        }
+
+        @include min(sm) {
+            &:first-child .u-media__wrap {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+
+            &:last-child .u-media__wrap {
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+        }
+    }
+}

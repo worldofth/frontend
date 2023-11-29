@@ -1,0 +1,103 @@
+@use '../../02-tools' as *;
+
+.c-hero {
+    --top: 13;
+    --bot: 15;
+
+    @include min(sm) {
+        --top: 14.5;
+        --bot: 14.5;
+    }
+
+    &--home {
+        --top: 15.75;
+        --bot: 17.25;
+
+        @include min(sm) {
+            --top: 26;
+            --bot: 21.5;
+        }
+    }
+
+    position: relative;
+
+    &__container {
+        --space: 0;
+
+        @include min(sm) {
+            --space: #{space(3)};
+        }
+    }
+
+    &__background {
+        --video-width: 16;
+        --video-height: 9;
+        --h-background-color: var(--neutral-0);
+
+        position: relative;
+        grid-row: 1;
+        grid-column: 1 / -1;
+        overflow: hidden;
+
+        img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: var(--bg-opacity, 0.6);
+        }
+
+        video {
+            opacity: var(--bg-opacity, 0.6);
+            display: block;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            height: 100%;
+            width: calc(100 * var(--video-width) / var(--video-height) * 1vh);
+            min-width: 100%;
+            min-height: calc(100 * var(--video-height) / var(--video-width) * 1vw);
+        }
+
+        &:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--h-background-color);
+        }
+    }
+
+    &__content {
+        grid-column: content;
+        grid-row: 1;
+        padding: space(var(--top)) 0 space(var(--bot));
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        margin-top: 80px;
+
+        @include min(sm) {
+            margin-top: 0;
+        }
+
+        h1 {
+            + * {
+                margin-top: space(5);
+            }
+        }
+    }
+
+    &--home &__content {
+        @include min(sm) {
+            min-height: 500px;
+        }
+    }
+}

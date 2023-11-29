@@ -1,0 +1,22 @@
+.c-card-media {
+    &--icon {
+        position: relative;
+        box-shadow: var(--box-shadow);
+        border-radius: var(--border-radius);
+
+        &:after {
+            content: '';
+            display: block;
+            padding-bottom: 100%;
+        }
+
+        svg,
+        .u-media {
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            width: calc(100% - 30%);
+            height: calc(100% - 30%);
+        }
+    }
+}

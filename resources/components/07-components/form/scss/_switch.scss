@@ -1,0 +1,91 @@
+@use '../../../01-design-tokens' as *;
+@use '../../../02-tools' as *;
+
+.c-switch {
+    --transition-duration: #{$userInactive};
+
+    input {
+        @include visually-hidden();
+    }
+
+    input:hover + label,
+    input:focus + label,
+    input:focus-visible + label {
+        --transition-duration: #{$userActive};
+    }
+
+    input:hover + label {
+        cursor: pointer;
+    }
+
+    input.focus-visible + label {
+        --transition-duration: #{$userActive};
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        --transition-duration: 1ms;
+    }
+
+    label {
+        user-select: none;
+        position: relative;
+        padding-left: 48px + 8px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+
+        &:before,
+        &:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        &:before {
+            left: 0;
+            width: 48px;
+            height: 24px;
+            border-radius: 12px;
+            border: 2px solid get-color('primary', 50);
+            background-color: transparent;
+            transition: background-color var(--transition-duration) $easeOut;
+        }
+
+        &:after {
+            left: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 8px;
+            background-color: get-color('primary', 50);
+            transition: transform var(--transition-duration) $easeOut,
+                background-color var(--transition-duration) $easeOut;
+        }
+    }
+
+    &:hover label:before {
+        background-color: get-color('primary', 100);
+    }
+
+    input:checked + label {
+        &:before,
+        &:hover:before {
+            background-color: var(--primary-50);
+        }
+
+        &:after {
+            transform: translateY(-50%) translateX(22px);
+            background-color: var(--neutral-100);
+        }
+    }
+
+    input.focus-visible + label:before {
+        outline: 2px solid var(--primary-50);
+        outline-offset: 2px;
+    }
+
+    input:focus-visible + label:before {
+        outline: 2px solid var(--primary-50);
+        outline-offset: 2px;
+    }
+}

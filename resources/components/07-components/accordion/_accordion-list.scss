@@ -1,0 +1,32 @@
+@use '../../02-tools' as *;
+
+.c-accordion-list {
+    @include paddingRules(
+        (
+            top: 7.5,
+            bot: 9
+        ),
+        (
+            top: 15,
+            bot: 18
+        )
+    );
+
+    &__intro {
+        .u-btn-link {
+            display: none;
+
+            @include min(sm) {
+                display: block;
+            }
+        }
+    }
+
+    &__mobile-btn {
+        text-align: center;
+
+        @include min(sm) {
+            display: none;
+        }
+    }
+}

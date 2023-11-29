@@ -1,0 +1,213 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+.c-nav {
+    position: relative;
+    background-color: var(--primary-50);
+
+    &__btn {
+        background-color: var(--primary-50);
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        padding: 4px;
+        color: #fff;
+
+        @include min(sm) {
+            display: none;
+        }
+    }
+
+    &__list {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - var(--header-height, 80px));
+        overflow: auto;
+        background-color: var(--neutral-100);
+        transform: translateY(-100%);
+        transition: transform 650ms $easeOutExpo;
+        padding: space(2) 0;
+
+        @include min(sm) {
+            display: flex;
+            position: static;
+            width: auto;
+            height: auto;
+            overflow: visible;
+            transform: none;
+            padding: 0;
+            background-color: transparent;
+        }
+
+        a:not(.u-btn),
+        button {
+            --transition-duration: #{$userInactive};
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: space(1.5) space(2) space(2);
+            text-decoration: none;
+            background-color: transparent;
+            line-height: 1;
+            color: var(--neutral-0);
+            transition: background-color var(--transition-duration) $easeOut,
+                border-color var(--transition-duration) $easeOut;
+
+            @include min(sm) {
+                width: 255px;
+            }
+
+            &:hover {
+                --transition-duration: #{$userActive};
+
+                background-color: var(--primary-100);
+            }
+
+            &[data-active] {
+                color: var(--primary-50);
+            }
+
+            &:after {
+                display: none;
+            }
+
+            svg {
+                width: 24px;
+                height: 24px;
+                color: var(--primary-50);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--secondary-50);
+                z-index: 2;
+            }
+
+            &.focus-visible {
+                outline: 2px solid var(--secondary-50);
+                z-index: 2;
+            }
+        }
+
+        > li > a:not(.u-btn),
+        > li > button {
+            width: 100%;
+
+            @include min(sm) {
+                background-color: var(--primary-50);
+                color: var(--neutral-100);
+                border-bottom: 2px solid var(--primary-50);
+                padding: space(2.5) space(3.25);
+                font-weight: 700;
+            }
+
+            &:hover,
+            &:focus-within {
+                @include min(sm) {
+                    background-color: var(--primary-0);
+                    border-bottom-color: var(--primary-0);
+                }
+            }
+
+            svg {
+                margin-left: space(1.5);
+                color: currentColor;
+
+                @include min(sm) {
+                    display: none;
+                }
+            }
+        }
+
+        > li > button {
+            padding: space(2) space(1.5) space(2) space(2);
+
+            svg {
+                display: block;
+            }
+        }
+
+        > li[data-active] > a:not(.u-btn),
+        > li[data-active] > button {
+            @include min(sm) {
+                border-bottom-color: var(--secondary-50);
+                background-color: var(--primary-0);
+            }
+        }
+    }
+
+    &[data-open] &__list {
+        transform: none;
+    }
+
+    &__action {
+        align-items: center;
+        margin-left: auto;
+        display: none;
+
+        @include min(sm) {
+            display: flex;
+        }
+
+        & + & {
+            margin-left: space(2);
+        }
+    }
+
+    &__subnav {
+        position: relative;
+
+        button svg {
+            transition: transform $userInactive $easeOut;
+        }
+
+        &[data-open] button svg {
+            transform: rotate(180deg);
+        }
+
+        ul {
+            margin-top: 0;
+            background-color: var(--neutral-100);
+            backface-visibility: hidden;
+            transform: translate3d(0, 0, 0);
+            height: 0;
+            will-change: height;
+            overflow: hidden;
+            transition: height $userInactive $easeOut;
+
+            @include max(xs) {
+                li:first-child {
+                    border-top: 2px solid var(--neutral-50);
+                }
+
+                li:last-child {
+                    border-bottom: 2px solid var(--neutral-50);
+                }
+            }
+
+            @include min(sm) {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                opacity: 0;
+                pointer-events: none;
+                padding: space(2) 0;
+                box-shadow: var(--box-shadow);
+                height: auto !important;
+            }
+        }
+
+        &[data-open] ul {
+            height: auto;
+            transition-duration: $userActive;
+        }
+
+        &[data-open] ul,
+        ul:focus-within {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+}
