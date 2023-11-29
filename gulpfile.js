@@ -1,10 +1,7 @@
-'use strict'
-
-const gulp = require('gulp')
-const { copyAssets, svgStore, watchSvgs, watchAssets } = require('./gulp/assets')
-const { buildCss, watchCss } = require('./gulp/css')
-const { EsBuild } = require('./gulp/esbuild')
-const { existsSync } = require('fs')
+import gulp from 'gulp'
+import { copyAssets, svgStore, watchSvgs, watchAssets } from './gulp/assets.js'
+import { Vite } from './gulp/vite.js'
+import { existsSync } from 'fs'
 
 let config = {
     isProduction: true,
@@ -18,32 +15,21 @@ let config = {
         fonts: 'assets/fonts/*.*',
         svgicons: 'assets/svgicons/*.svg',
         images: 'assets/images/**/*.*',
-        vendorSingleFiles: [],
-        combinedLibsjsFiles: [],
-
-        // css
-        scssFiles: 'components/**/*.scss',
-        scssMain: 'components/main.scss',
 
         // js
         js: {
             main: './resources/components/index.js',
-            cookie: './resources/components/cookie.js'
+            cookies: './resources/components/cookie.js',
+            styles: './resources/components/main.scss'
         }
     },
     dest: {
-        basePath: './dist/',
+        basePath: './dist',
 
         //assets
-        fonts: 'fonts/',
-        images: 'images/',
-        vendorjs: 'vendor/',
-
-        //css
-        css: 'css/',
-
-        //js
-        js: 'js/'
+        components: '/dist',
+        fonts: '/fonts',
+        images: '/images'
     }
 }
 
@@ -53,16 +39,16 @@ if (existsSync('./build-options.js')) {
 }
 
 const build = gulp.parallel(
-    EsBuild(config),
-    buildCss(config),
+    Vite(config),
     gulp.series(svgStore(config), copyAssets(config))
 )
-const watch = gulp.parallel(EsBuild(config, true), watchCss(config), watchAssets(config))
+const watch = gulp.parallel(Vite(config, true), watchAssets(config))
 
 gulp.task('watch', watch)
 gulp.task('build', build)
-gulp.task('default', build)
-const { spawn } = require('child_process')
+gulp.task('default', () => { })
+
+import { spawn } from 'child_process'
 
 function startStorybook() {
     spawn('npm', ['run', 'storybook'], {
@@ -72,6 +58,3 @@ function startStorybook() {
 
 gulp.task('serv', gulp.parallel(watchSvgs(config), startStorybook))
 gulp.task('preStorybookBuild', svgStore(config))
-const { serviceWorker } = require('./gulp/service-worker')
-
-gulp.task('serviceWorker', serviceWorker(config))

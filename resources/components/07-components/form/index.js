@@ -9,7 +9,7 @@ export function FormInit() {
             .then((FormController) => {
                 forms.forEach((el) => {
                     FormController(el)
-                    DatePicker(el)
+                    // DatePicker(el)
                     // HoverLabelInit(el)
                 })
             })
@@ -27,86 +27,86 @@ export function FormInit() {
 //     }
 // }
 
-export function DatePicker(context = document) {
-    let datePickers = context.querySelectorAll('.js-date')
-    if (datePickers.length) {
-        const DATE_FORMAT = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/
-        Array.from(datePickers).forEach((el) => {
-            let newEl = document.createElement('duet-date-picker')
-            newEl.setAttribute('identifier', el.name)
-            newEl.setAttribute('name', el.name)
-            newEl.setAttribute('value', el.value)
+// export function DatePicker(context = document) {
+//     let datePickers = context.querySelectorAll('.js-date')
+//     if (datePickers.length) {
+//         const DATE_FORMAT = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/
+//         Array.from(datePickers).forEach((el) => {
+//             let newEl = document.createElement('duet-date-picker')
+//             newEl.setAttribute('identifier', el.name)
+//             newEl.setAttribute('name', el.name)
+//             newEl.setAttribute('value', el.value)
 
-            newEl.dateAdapter = {
-                parse(value = '', createDate) {
-                    const matches = value.match(DATE_FORMAT)
+//             newEl.dateAdapter = {
+//                 parse(value = '', createDate) {
+//                     const matches = value.match(DATE_FORMAT)
 
-                    if (matches) {
-                        return createDate(matches[3], matches[2], matches[1])
-                    }
-                },
-                format(date) {
-                    return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`
-                }
-            }
+//                     if (matches) {
+//                         return createDate(matches[3], matches[2], matches[1])
+//                     }
+//                 },
+//                 format(date) {
+//                     return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`
+//                 }
+//             }
 
-            newEl.localization = {
-                placeholder: 'DD/MM/YYYY',
-                buttonLabel: 'Choose date',
-                selectedDateMessage: 'Selected date is',
-                prevMonthLabel: 'Previous month',
-                nextMonthLabel: 'Next month',
-                monthSelectLabel: 'Month',
-                yearSelectLabel: 'Year',
-                closeLabel: 'Close window',
-                keyboardInstruction: 'You can use arrow keys to navigate dates',
-                calendarHeading: 'Choose a date',
-                dayNames: [
-                    'Sunday',
-                    'Monday',
-                    'Tuesday',
-                    'Wednesday',
-                    'Thursday',
-                    'Friday',
-                    'Saturday'
-                ],
-                monthNames: [
-                    'January',
-                    'February',
-                    'March',
-                    'April',
-                    'May',
-                    'June',
-                    'July',
-                    'August',
-                    'September',
-                    'October',
-                    'November',
-                    'December'
-                ],
-                monthNamesShort: [
-                    'Jan',
-                    'Feb',
-                    'Mar',
-                    'Apr',
-                    'May',
-                    'Jun',
-                    'Jul',
-                    'Aug',
-                    'Sep',
-                    'Oct',
-                    'Nov',
-                    'Dec'
-                ]
-            }
+//             newEl.localization = {
+//                 placeholder: 'DD/MM/YYYY',
+//                 buttonLabel: 'Choose date',
+//                 selectedDateMessage: 'Selected date is',
+//                 prevMonthLabel: 'Previous month',
+//                 nextMonthLabel: 'Next month',
+//                 monthSelectLabel: 'Month',
+//                 yearSelectLabel: 'Year',
+//                 closeLabel: 'Close window',
+//                 keyboardInstruction: 'You can use arrow keys to navigate dates',
+//                 calendarHeading: 'Choose a date',
+//                 dayNames: [
+//                     'Sunday',
+//                     'Monday',
+//                     'Tuesday',
+//                     'Wednesday',
+//                     'Thursday',
+//                     'Friday',
+//                     'Saturday'
+//                 ],
+//                 monthNames: [
+//                     'January',
+//                     'February',
+//                     'March',
+//                     'April',
+//                     'May',
+//                     'June',
+//                     'July',
+//                     'August',
+//                     'September',
+//                     'October',
+//                     'November',
+//                     'December'
+//                 ],
+//                 monthNamesShort: [
+//                     'Jan',
+//                     'Feb',
+//                     'Mar',
+//                     'Apr',
+//                     'May',
+//                     'Jun',
+//                     'Jul',
+//                     'Aug',
+//                     'Sep',
+//                     'Oct',
+//                     'Nov',
+//                     'Dec'
+//                 ]
+//             }
 
-            el.parentElement.replaceChild(newEl, el)
-        })
+//             el.parentElement.replaceChild(newEl, el)
+//         })
 
-        import('@duetds/date-picker/custom-element')
-            .then((m) => m.defineCustomElements)
-            .then((defineCustomElements) => {
-                defineCustomElements(window)
-            })
-    }
-}
+//         import('@duetds/date-picker/custom-element')
+//             .then((m) => m.defineCustomElements)
+//             .then((defineCustomElements) => {
+//                 defineCustomElements(window)
+//             })
+//     }
+// }

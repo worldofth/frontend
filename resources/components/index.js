@@ -34,8 +34,6 @@ import {
 } from './07-components'
 
 // import { listen } from 'quicklink'
-import lazySizes from 'lazysizes'
-import 'wicg-inert'
 
 function init() {
     document.body.classList.remove('preload')

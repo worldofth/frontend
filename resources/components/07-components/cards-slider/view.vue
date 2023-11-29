@@ -50,7 +50,6 @@
 import CardMedia from '../card-media/view.vue'
 import CardArticle from '../card-article/view.vue'
 import { SliderInit } from '../slider'
-import 'wicg-inert'
 
 let triggered = false
 
