@@ -7,7 +7,8 @@
         "build": "gulp build",
         "serv": "STORYBOOK=true gulp serv",
         "storybook": "STORYBOOK=true storybook dev -p 3000",
-        "build-storybook": "STORYBOOK=true storybook build -o ./public/design"
+        "build-storybook": "STORYBOOK=true storybook build -o ./public/design",
+        "import-vars": "gulp importVars"
     },
     "devDependencies": {
         "@storybook/addon-a11y": "^7.6.1",
