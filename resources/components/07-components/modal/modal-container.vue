@@ -1,13 +1,11 @@
 <template>
     <div class="c-modal__container js-modal-container">
-        <script class="js-modal-template" type="text/template">
+        <div class="js-modal-template" type="text/template">
             <div role="dialog" aria-labelledby="{id}-header" class="c-modal" data-modal-item-id="{id}">
                 <header class="c-modal__header l-two-thirds h-text--neutral-100 h-text--primary-50">
                     <h3 class="u-logo-title">{title}</h3>
                     <figure class="c-modal__header-image">
-                        <div class="c-modal__header-image-wrap">
-                            {image}
-                        </div>
+                        <div class="c-modal__header-image-wrap">{image}</div>
                     </figure>
                 </header>
                 <div class="c-modal__content">
@@ -29,7 +27,7 @@
                     </div>
                 </div>
             </div>
-        </script>
+        </div>
     </div>
 </template>
 

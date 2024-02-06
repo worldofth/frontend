@@ -1,6 +1,19 @@
 @use '../../02-tools' as *;
 
 .c-card-article {
+    container-name: article-container;
+    container-type: inline-size;
+
+    &__container {
+        @container article-container (width > 400px) {
+            display: flex;
+        }
+    }
+
+    .c-card__image {
+        width: 100%;
+    }
+
     .c-card__body {
         position: relative;
         padding-top: space(5.5);

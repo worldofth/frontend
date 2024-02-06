@@ -1,0 +1,32 @@
+@use '../../01-design-tokens' as *;
+@use '../../02-tools' as *;
+
+.c-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 100px 0;
+
+    &__container {
+        width: 200px;
+        container-type: inline-size;
+    }
+
+    *:has(> &__inner) {
+        container-name: innerTest;
+        container-type: inline-size;
+    }
+
+    &__inner {
+        background-color: rebeccapurple;
+        padding: 32px;
+
+        @container innerTest (width < 300px) {
+            background-color: blue;
+        }
+
+        h2 {
+            color: white;
+        }
+    }
+}

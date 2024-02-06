@@ -10,7 +10,7 @@ const Template = (args, { argTypes }) => ({
     components: { CardArticle },
     template: `
     <div class="l-wrapper">
-        <div class="l-thirds">
+        <div class="l-halves">
             <CardArticle v-bind="$props" />
         </div>
     </div>
