@@ -14,6 +14,18 @@ module.exports = {
             {
                 ignoreAtRules: ['if', 'else']
             }
-        ]
+        ],
+        'custom-property-pattern': null,
+        'no-invalid-double-slash-comments': null,
+        'function-no-unknown': null,
+        'color-function-notation': 'legacy',
+        'alpha-value-notation': 'number',
+        'value-keyword-case': [
+            'lower',
+            {
+                camelCaseSvgKeywords: true
+            }
+        ],
+        'selector-class-pattern': null
     }
 }

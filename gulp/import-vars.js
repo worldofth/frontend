@@ -19,9 +19,9 @@ export async function ImportVars(exportData, filePath) {
 
     data = JSON.parse(data)
 
-    const parsedData = exportData.map(({ name, path, modeMap, valueParse, labelParse }) => {
+    const parsedData = exportData.map(({ name, path, modeMap, valueParse, labelParse, filterLabel, groupBy }) => {
         return {
-            scssStr: ParseCollection(data, name, { modeMap, valueParse, labelParse }),
+            scssStr: ParseCollection(data, name, { modeMap, valueParse, labelParse, filterLabel, groupBy }),
             path: path
         }
     })
@@ -31,8 +31,20 @@ export async function ImportVars(exportData, filePath) {
     )
 }
 
-function ParseCollection(data, collectionName, { modeMap, valueParse, labelParse }) {
+function ParseCollection(data, collectionName, { modeMap, valueParse, labelParse, filterLabel, groupBy }) {
     const collection = data.collections.find((el) => el.name === collectionName)
+
+    if (groupBy) {
+        const groupByMap = {}
+
+        Object.keys(groupBy).forEach((groupName) => {
+            groupBy[groupName].forEach((label) => {
+                groupByMap[label] = groupName
+            })
+        })
+
+        groupBy = groupByMap
+    }
 
     const collectionData = collection.modes.reduce((acc, mode) => {
         let modeName = modeNameParse(mode.name)
@@ -41,40 +53,82 @@ function ParseCollection(data, collectionName, { modeMap, valueParse, labelParse
             modeName = modeMap[modeName]
         }
 
-        const grouped = mode.variables.reduce((acc, el) => {
-            let group = groupName(el.name)
+        const grouped = mode.variables
+            .filter((el) => {
+                let group = groupName(el.name)
 
-            let name = itemName(el.name)
-            let value = el.isAlias ? aliasName(el.value.name) : el.value
-
-            if (valueParse) {
-                value = valueParse(value, group)
-            }
-
-            if (!name) {
-                if (labelParse) {
-                    let before = group
-                    group = labelParse(group)
-                    labelMaps[before] = group
+                if (!filterLabel) {
+                    return true
                 }
 
-                acc[group] = value
-            } else {
-                if (labelParse) {
-                    let before = name
-                    name = labelParse(name)
-                    labelMaps[before] = name
+                return !filterLabel(group)
+            })
+            .reduce((acc, el) => {
+                let group = groupName(el.name)
+
+                let name = itemName(el.name)
+                let value = el.isAlias ? aliasName(el.value.name) : el.value
+
+                if (groupBy && groupBy[group]) {
+                    name = group
+                    group = groupBy[group]
                 }
 
-                if (!acc[group]) {
-                    acc[group] = {}
+                if (valueParse) {
+                    if (typeof value === 'object') {
+                        value = Object.keys(value)
+                            .filter((key) => {
+                                if (!filterLabel) {
+                                    return true
+                                }
+
+                                return !filterLabel(key)
+                            })
+                            .reduce((acc, key) => {
+                                if (labelParse) {
+                                    key = labelParse(key)
+                                }
+
+                                acc[key] = valueParse(value[key], key)
+                                return acc
+                            }, {})
+                    } else {
+                        value = valueParse(value, group)
+                    }
                 }
 
-                acc[group][name] = value
-            }
+                if (!name) {
+                    if (filterLabel && filterLabel(group)) {
+                        return acc
+                    }
 
-            return acc
-        }, {})
+                    if (labelParse) {
+                        let before = group
+                        group = labelParse(group)
+                        labelMaps[before] = group
+                    }
+
+                    acc[group] = value
+                } else {
+                    if (filterLabel && filterLabel(name)) {
+                        return acc
+                    }
+
+                    if (labelParse) {
+                        let before = name
+                        name = labelParse(name)
+                        labelMaps[before] = name
+                    }
+
+                    if (!acc[group]) {
+                        acc[group] = {}
+                    }
+
+                    acc[group][name] = value
+                }
+
+                return acc
+            }, {})
 
         acc[modeName] = grouped
 
@@ -136,7 +190,7 @@ function toScssList(data) {
             if (typeof data[mode][collection] === 'object') {
                 values = valueKeys.reduce((acc, valueKey) => {
                     let value = data[mode][collection][valueKey]
-                    value = stringifyValue(value)
+                    value = stringifyValue(value, valueKey)
 
                     acc += padding(8) + `'${valueKey}': ${value}` + ',\n'
                     return acc
@@ -155,7 +209,7 @@ function toScssList(data) {
 }
 
 function stringifyValue(value) {
-    return ['#'].some((el) => value.toString().includes(el)) ? `'${value}'` : value
+    return value // ['#'].some((el) => value.toString().includes(el)) ? `'${value}'` : value
 }
 
 function padding(num) {
